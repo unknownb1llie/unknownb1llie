@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">Kaio Silva — full stack, pagamentos</title>
+  <desc id="desc">Um log de transações rodando: webhook PIX recebido, evento duplicado ignorado por idempotência e saque enviado.</desc>
+  <style>
+    .bg { fill: #0e0f0d; }
+    .rule { stroke: #23261f; stroke-width: 1; }
+    .name { font: 400 76px Georgia, 'Times New Roman', serif; fill: #f2efe6; letter-spacing: -1.5px; }
+    .role { font: 500 15px ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace; fill: #8c8a80; letter-spacing: 3px; }
+    .mono { font: 400 15px ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace; fill: #b9b6aa; }
+    .dim { fill: #5d5c55; }
+    .ok { fill: #4fe0a0; }
+    .amber { fill: #f2b84b; }
+    .money { fill: #f2efe6; }
+    .label { font: 500 11px ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace; fill: #5d5c55; letter-spacing: 2px; }
+
+    .l { opacity: 0; animation: show 12s infinite; }
+    .l1 { animation-delay: 0.4s; }
+    .l2 { animation-delay: 1.4s; }
+    .l3 { animation-delay: 2.4s; }
+    .l4 { animation-delay: 3.4s; }
+    .l5 { animation-delay: 4.4s; }
+    @keyframes show {
+      0% { opacity: 0; transform: translateX(-6px); }
+      3% { opacity: 1; transform: translateX(0); }
+      80% { opacity: 1; }
+      88%, 100% { opacity: 0; }
+    }
+    .cursor { animation: blink 1s steps(1) infinite; fill: #4fe0a0; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; transform-origin: 72px 316px; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) {
+      .l { animation: none; opacity: 1; }
+      .cursor, .pulse { animation: none; }
+    }
+  </style>
+
+  <rect class="bg" width="1200" height="380" rx="18"/>
+
+  <!-- left: identity -->
+  <text x="64" y="92" class="role">FULL STACK · PAGAMENTOS · BR</text>
+  <text x="60" y="190" class="name">Kaio <tspan font-style="italic">Silva</tspan></text>
+  <text x="64" y="236" class="mono">Software que mexe com dinheiro</text>
+  <text x="64" y="260" class="mono dim">e não pode errar o centavo.</text>
+
+  <circle class="pulse ok" cx="72" cy="316" r="5"/>
+  <text x="88" y="321" class="mono dim">online · onlyascent.pro</text>
+
+  <!-- divider -->
+  <line class="rule" x1="600" y1="56" x2="600" y2="324"/>
+
+  <!-- right: live ledger -->
+  <text x="644" y="92" class="label">LEDGER · AO VIVO</text>
+
+  <g class="l l1">
+    <text x="644" y="140" class="mono"><tspan class="dim">POST</tspan> /webhooks/pix<tspan x="1040" class="ok">200</tspan><tspan x="1090" class="dim">11ms</tspan></text>
+  </g>
+  <g class="l l2">
+    <text x="644" y="176" class="mono"><tspan class="dim">evt_9f3a</tspan>  pix.received<tspan x="1040" class="money">R$ 149,90</tspan></text>
+  </g>
+  <g class="l l3">
+    <text x="644" y="212" class="mono"><tspan class="dim">evt_9f3a</tspan>  reenvio<tspan x="1040" class="amber">ignorado</tspan></text>
+  </g>
+  <g class="l l4">
+    <text x="644" y="248" class="mono"><tspan class="dim">payout  </tspan>  pix.sent<tspan x="1040" class="money">R$ 1.204,30</tspan></text>
+  </g>
+  <g class="l l5">
+    <text x="644" y="284" class="mono"><tspan class="dim">check   </tspan>  valor em centavos<tspan x="1040" class="ok">int ✓</tspan></text>
+  </g>
+
+  <text x="644" y="322" class="mono ok">$</text>
+  <rect class="cursor" x="662" y="309" width="9" height="17"/>
+</svg>
